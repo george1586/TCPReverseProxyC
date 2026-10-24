@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
 
-all: server client1 client2 client3
+all: revproxy client1 client2 client3 client4
 	@echo "Make worked"
 
 revproxy: revproxy.cpp
@@ -16,6 +16,9 @@ client2: client2.cpp
 client3: client3.cpp
 	$(CC) $(CFLAGS) client3.cpp -o client3
 
+client4: client4.cpp
+	$(CC) $(CFLAGS) client4.cpp -o client4
+
 clean:
 	@echo "removing everything but source"
-	rm -f revproxy client1 client2 client3	
+	rm -f revproxy client1 client2 client3 client4

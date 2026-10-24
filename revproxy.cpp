@@ -14,28 +14,57 @@
 #define PORT "3490"
 #define MAX_EVENTS 10
 #define MAX_CLIENTS 100
+#define MAX_SERVERS 100
 
-int clients[MAX_CLIENTS];
+struct client {
+  int server;
+  int fd;
+} clients[MAX_CLIENTS];
+
 int nclients = 0;
-int servers[3], nservers = 0;
+int nservers = 0;
+
+struct servers {
+  int fd;
+  int connections;
+} servers[MAX_SERVERS];
 
 int is_server(int fd) {
   for (int i = 0; i < nservers; i++)
-    if (servers[i] == fd)
+    if (servers[i].fd == fd)
       return 1;
   return 0;
 }
 
+int find_server(int fd) {
+  for (int i = 0; i < nservers; i++)
+    if (servers[i].fd == fd)
+      return i;
+  return -1;
+}
+
 void remove_server(int fd) {
   for (int i = 0; i < nservers; i++) {
-    if (servers[i] == fd) {
+    if (servers[i].fd == fd) {
       servers[i] = servers[--nservers];
       return;
     }
   }
 }
 
-int send_all(int fd, const char *buf, size_t len) {
+int leastConnection(void) {
+  int best = MAX_CLIENTS;
+  int rez = -1;
+  for (int i = 0; i < nservers; ++i) {
+    if (servers[i].connections < best) {
+      best = servers[i].connections;
+      rez = servers[i].fd;
+    }
+  }
+  return rez;
+}
+
+int send_server(int fd, const char *buf, size_t len) {
   while (len > 0) {
     ssize_t n = send(fd, buf, len, MSG_NOSIGNAL);
     if (n == -1) {
@@ -50,13 +79,24 @@ int send_all(int fd, const char *buf, size_t len) {
 }
 
 void add_client(int fd) {
-  if (nclients < MAX_CLIENTS)
-    clients[nclients++] = fd;
+  if (nclients >= MAX_CLIENTS)
+    return;
+  int sfd = leastConnection();
+  int idx = find_server(sfd);
+  if (idx == -1)
+    return;
+  clients[nclients].fd = fd;
+  clients[nclients].server = sfd;
+  servers[idx].connections++;
+  nclients++;
 }
 
 void remove_client(int fd) {
   for (int i = 0; i < nclients; i++) {
-    if (clients[i] == fd) {
+    if (clients[i].fd == fd) {
+      int idx = find_server(clients[i].server);
+      if (idx != -1)
+        servers[idx].connections--;
       clients[i] = clients[--nclients];
       return;
     }
@@ -78,9 +118,9 @@ void do_use_fd(int fd) {
     ssize_t count = read(fd, buf, sizeof(buf));
     if (count == -1) {
       if (errno == EAGAIN || errno == EWOULDBLOCK)
-        break; 
+        break;
       perror("read");
-      count = 0; 
+      count = 0;
     }
     if (count == 0) {
       printf("%s on fd %d disconnected\n", from_server ? "Server" : "Client",
@@ -95,12 +135,17 @@ void do_use_fd(int fd) {
 
     if (from_server) {
       printf("Server %d: %.*s", fd, (int)count, buf);
-      for (int i = 0; i < nclients; i++) /* server -> all clients */
-        send_all(clients[i], buf, count);
+      for (int i = 0; i < nclients; i++) /* server -> its clients */
+        if (clients[i].server == fd)
+          send_server(clients[i].fd, buf, count);
     } else {
       printf("Client %d: %.*s", fd, (int)count, buf);
-      for (int i = 0; i < nservers; i++) /* client -> all servers */
-        send_all(servers[i], buf, count);
+      for (int i = 0; i < nclients; i++) { /* client -> its server */
+        if (clients[i].fd == fd) {
+          send_server(clients[i].server, buf, count);
+          break;
+        }
+      }
     }
     fflush(stdout);
   }
@@ -109,13 +154,13 @@ void do_use_fd(int fd) {
 void do_use_stdin(int epollfd) {
   char line[512];
   ssize_t count = read(STDIN_FILENO, line, sizeof(line));
-  if (count <= 0) { 
+  if (count <= 0) {
     epoll_ctl(epollfd, EPOLL_CTL_DEL, STDIN_FILENO, NULL);
     printf("(keyboard input closed, still serving clients)\n");
     return;
   }
   for (int i = 0; i < nclients; i++) {
-    if (write(clients[i], line, count) == -1)
+    if (write(clients[i].fd, line, count) == -1)
       perror("write");
   }
   printf("(sent to %d client%s)\n", nclients, nclients == 1 ? "" : "s");
@@ -240,7 +285,7 @@ int main(void) {
       continue;
     }
 
-    servers[nservers++] = cons; /* remember it so we can write to it later */
+    servers[nservers++].fd = cons; /* remember it so we can write to it later */
     printf("Connected to server on port %s (fd %d)\n", connPort[i].c_str(),
            cons);
   }
@@ -263,12 +308,12 @@ int main(void) {
       int fd = events[i].data.fd;
       // printf("fd este %d, nfds este %d",fd,nfds);
 
-      if (fd == s) {                   
-        addr_size = sizeof their_addr; 
+      if (fd == s) {
+        addr_size = sizeof their_addr;
         new_fd = accept(s, (struct sockaddr *)&their_addr, &addr_size);
         if (new_fd == -1) {
           perror("accept");
-          continue; 
+          continue;
         }
         if (setnonblocking(new_fd) == -1) {
           perror("setnonblocking");

@@ -1,4 +1,4 @@
-At this point the reverse proxy is dumb. 
+At this point, I have implemented least connection algorithm and sticky sessions.
 
 Just testing to see how the server/client connection should look, we are talking about read/write for both server and clients, using epoll.
 
