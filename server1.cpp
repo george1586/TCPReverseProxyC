@@ -10,12 +10,10 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#define PORT "3490"
+#define PORT "3491"
 #define MAX_EVENTS 10
 #define MAX_CLIENTS 100
 
-/* Our own list of connected clients (epoll keeps them too, but won't give us a
- * list) */
 int clients[MAX_CLIENTS];
 int nclients = 0;
 
