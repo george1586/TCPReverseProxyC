@@ -64,10 +64,8 @@ void do_use_stdin(int epll_fd,int s) {
 
 
 int main() {
-  int s, numbytes;
-  char buf[MAXDATASIZE];
+  int s;
   struct addrinfo hints, *res, *rp;
-  char sendLine[150];
   char addr_s[INET6_ADDRSTRLEN];
   struct epoll_event ev, events[100];
   memset(&hints, 0, sizeof(hints));
@@ -158,7 +156,6 @@ int main() {
     }
 
 
-    printf("client: received '%s'\n", buf);
 
     close(s);
 

@@ -7,3 +7,8 @@ s1
 s2
 s3
 a.out
+/revproxy
+/server1
+/server2
+/server3
+__pycache__/

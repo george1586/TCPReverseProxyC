@@ -1,24 +1,17 @@
-CC = gcc
-CFLAGS = -Wall -Wextra
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -g
+PROGRAMS = revproxy server1 server2 server3 client1 client2 client3 client4
 
-all: revproxy client1 client2 client3 client4
-	@echo "Make worked"
+.PHONY: all clean test
+all: $(PROGRAMS)
 
-revproxy: revproxy.cpp
-	$(CC) $(CFLAGS) revproxy.cpp -o revproxy
+revproxy server1 server2 server3: tcp_runtime.hpp
 
-client1: client1.cpp
-	$(CC) $(CFLAGS) client1.cpp -o client1
+$(PROGRAMS): %: %.cpp
+	$(CXX) $(CXXFLAGS) $< -o $@
 
-client2: client2.cpp
-	$(CC) $(CFLAGS) client2.cpp -o client2
-
-client3: client3.cpp
-	$(CC) $(CFLAGS) client3.cpp -o client3
-
-client4: client4.cpp
-	$(CC) $(CFLAGS) client4.cpp -o client4
+test: all
+	python3 tests/integration.py
 
 clean:
-	@echo "removing everything but source"
-	rm -f revproxy client1 client2 client3 client4
+	rm -f $(PROGRAMS)
