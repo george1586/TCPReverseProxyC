@@ -1,0 +1,17 @@
+.git
+.idea
+.agents
+.codex
+__pycache__
+**/__pycache__
+revproxy
+server1
+server2
+server3
+client1
+client2
+client3
+client4
+*.log
+certs
+benchmarks

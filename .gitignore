@@ -12,3 +12,5 @@ a.out
 /server2
 /server3
 __pycache__/
+*.log
+/certs/

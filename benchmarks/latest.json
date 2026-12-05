@@ -1,0 +1,351 @@
+{
+  "timestamp_utc": "2026-11-22T13:08:30.018294+00:00",
+  "environment": {
+    "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "openssl": "OpenSSL 3.0.22 25 Aug 2026",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "cpu_count": 12,
+    "compiler": "g++ (GCC) 12.5.0",
+    "git_head": "unavailable",
+    "binary_sha256": {
+      "revproxy": "900bb939e564c6f8d9b0ac4d66b8268699eb179aa87d31f2425f457fc0cf1a5f",
+      "server1": "7b7915253087821217c3511ed25dbbc6700bd9dbc5e3e30a2eefb480aade093a"
+    },
+    "note": "Load generator, proxy and backends share this machine/container; no CPU pinning."
+  },
+  "workload": {
+    "connections": 240,
+    "concurrency": 24,
+    "requests_per_connection": 10,
+    "payload_bytes": 4096,
+    "repetitions": 3
+  },
+  "variants": [
+    {
+      "name": "direct",
+      "runs": [
+        {
+          "elapsed_seconds": 0.25759789199992156,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 9316.8464282337,
+          "payload_mib_per_second": 36.393931360287894,
+          "rtt_ms": {
+            "p50": 1.84228299985989,
+            "p95": 3.8257720000274276,
+            "p99": 5.148631999873032
+          },
+          "connection_setup_ms": {
+            "p50": 2.5163129998873046,
+            "p95": 4.614507000042067,
+            "p99": 5.7362579998425645
+          }
+        },
+        {
+          "elapsed_seconds": 0.2657520590000786,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 9030.974243549663,
+          "payload_mib_per_second": 35.27724313886587,
+          "rtt_ms": {
+            "p50": 1.877684999953999,
+            "p95": 4.143985999917277,
+            "p99": 5.320640000036292
+          },
+          "connection_setup_ms": {
+            "p50": 2.4316100000305596,
+            "p95": 5.083928999965792,
+            "p99": 5.7196569998723135
+          }
+        },
+        {
+          "elapsed_seconds": 0.2520156410000709,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 9523.218441824112,
+          "payload_mib_per_second": 37.20007203837544,
+          "rtt_ms": {
+            "p50": 1.8230820001008397,
+            "p95": 3.779470000154106,
+            "p99": 5.047327000056612
+          },
+          "connection_setup_ms": {
+            "p50": 2.0997950000491983,
+            "p95": 4.65780900003665,
+            "p99": 5.81966099980491
+          }
+        }
+      ]
+    },
+    {
+      "name": "round-robin",
+      "runs": [
+        {
+          "elapsed_seconds": 0.277827003000084,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8638.469169965003,
+          "payload_mib_per_second": 33.74402019517579,
+          "rtt_ms": {
+            "p50": 1.892484999871158,
+            "p95": 4.488101999868377,
+            "p99": 6.035472000121445
+          },
+          "connection_setup_ms": {
+            "p50": 2.5570149998657143,
+            "p95": 5.894964999924923,
+            "p99": 7.434135000039532
+          }
+        },
+        {
+          "elapsed_seconds": 0.2737850210000943,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8766.001847848256,
+          "payload_mib_per_second": 34.24219471815725,
+          "rtt_ms": {
+            "p50": 1.9219860000703193,
+            "p95": 4.344395000089207,
+            "p99": 5.539349999935439
+          },
+          "connection_setup_ms": {
+            "p50": 2.508711999780644,
+            "p95": 5.219334999992498,
+            "p99": 6.7508040001484915
+          }
+        },
+        {
+          "elapsed_seconds": 0.2706822810000631,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8866.483580428527,
+          "payload_mib_per_second": 34.63470148604893,
+          "rtt_ms": {
+            "p50": 1.8879850001667364,
+            "p95": 4.455500000176471,
+            "p99": 5.914866000011898
+          },
+          "connection_setup_ms": {
+            "p50": 2.2851030000765604,
+            "p95": 5.284137999979066,
+            "p99": 6.8226070000037
+          }
+        }
+      ]
+    },
+    {
+      "name": "least-connections",
+      "runs": [
+        {
+          "elapsed_seconds": 0.27230455399990205,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8813.660898234053,
+          "payload_mib_per_second": 34.42836288372677,
+          "rtt_ms": {
+            "p50": 1.8832850000762846,
+            "p95": 4.435199999988981,
+            "p99": 5.991769000047498
+          },
+          "connection_setup_ms": {
+            "p50": 2.2905030000401894,
+            "p95": 4.72161200013943,
+            "p99": 5.928066999786097
+          }
+        },
+        {
+          "elapsed_seconds": 0.27139101300008406,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8843.328942507233,
+          "payload_mib_per_second": 34.54425368166888,
+          "rtt_ms": {
+            "p50": 1.8913849999080412,
+            "p95": 4.294993000030445,
+            "p99": 5.866264000133015
+          },
+          "connection_setup_ms": {
+            "p50": 2.263201999994635,
+            "p95": 5.260537000140175,
+            "p99": 5.923667000161004
+          }
+        },
+        {
+          "elapsed_seconds": 0.28023461099996894,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 8564.25261475024,
+          "payload_mib_per_second": 33.45411177636812,
+          "rtt_ms": {
+            "p50": 1.9281869999758783,
+            "p95": 4.638308000039615,
+            "p99": 6.114475000003949
+          },
+          "connection_setup_ms": {
+            "p50": 2.442310000105863,
+            "p95": 5.375141999820698,
+            "p99": 6.601497000019663
+          }
+        }
+      ]
+    },
+    {
+      "name": "tls-round-robin",
+      "runs": [
+        {
+          "elapsed_seconds": 0.5964092389999678,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 4024.0825310221758,
+          "payload_mib_per_second": 15.719072386805374,
+          "rtt_ms": {
+            "p50": 0.48802200012687535,
+            "p95": 43.99807899994812,
+            "p99": 47.35453100011
+          },
+          "connection_setup_ms": {
+            "p50": 2.9019309999966936,
+            "p95": 8.52318300007937,
+            "p99": 10.931591999906232
+          }
+        },
+        {
+          "elapsed_seconds": 0.5570354670001052,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 4308.522782086238,
+          "payload_mib_per_second": 16.83016711752437,
+          "rtt_ms": {
+            "p50": 0.35271599995212455,
+            "p95": 43.163743000150134,
+            "p99": 45.468946000028154
+          },
+          "connection_setup_ms": {
+            "p50": 2.5609150000036607,
+            "p95": 9.945348000201193,
+            "p99": 12.100444999987303
+          }
+        },
+        {
+          "elapsed_seconds": 0.6386881419998645,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 3757.70245629597,
+          "payload_mib_per_second": 14.678525219906133,
+          "rtt_ms": {
+            "p50": 0.5520250001609384,
+            "p95": 46.06597299994064,
+            "p99": 49.887044000115566
+          },
+          "connection_setup_ms": {
+            "p50": 3.151342000137447,
+            "p95": 10.722683000039979,
+            "p99": 11.819830999911574
+          }
+        }
+      ]
+    },
+    {
+      "name": "tls-least-connections",
+      "runs": [
+        {
+          "elapsed_seconds": 0.6211145509998914,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 3864.021533767641,
+          "payload_mib_per_second": 15.093834116279847,
+          "rtt_ms": {
+            "p50": 0.42341900007158983,
+            "p95": 43.97617900008299,
+            "p99": 48.79209599994283
+          },
+          "connection_setup_ms": {
+            "p50": 2.9946339998332405,
+            "p95": 18.622838000055708,
+            "p99": 20.686030999968352
+          }
+        },
+        {
+          "elapsed_seconds": 0.7052101350000157,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 3403.240936121751,
+          "payload_mib_per_second": 13.29390990672559,
+          "rtt_ms": {
+            "p50": 0.9085409999443073,
+            "p95": 44.36349599995992,
+            "p99": 49.04370700000982
+          },
+          "connection_setup_ms": {
+            "p50": 4.348794999941674,
+            "p95": 15.043576999914876,
+            "p99": 17.645193999896946
+          }
+        },
+        {
+          "elapsed_seconds": 0.6471329219998552,
+          "successful_requests": 2400,
+          "expected_requests": 2400,
+          "incomplete_requests": 0,
+          "failed_connections": 0,
+          "error_examples": [],
+          "requests_per_second": 3708.66620814655,
+          "payload_mib_per_second": 14.486977375572462,
+          "rtt_ms": {
+            "p50": 0.7319329999972979,
+            "p95": 45.31644000007873,
+            "p99": 48.78189500004737
+          },
+          "connection_setup_ms": {
+            "p50": 3.545160000157921,
+            "p95": 11.434413999950266,
+            "p99": 13.09158899994145
+          }
+        }
+      ]
+    }
+  ]
+}

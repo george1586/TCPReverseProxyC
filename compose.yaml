@@ -1,0 +1,61 @@
+name: tcp-reverse-proxy
+
+x-backend: &backend
+  build:
+    context: .
+    target: runtime
+  networks: [backends]
+
+services:
+  backend1:
+    <<: *backend
+    command: ["./server1", "3491", "0.0.0.0"]
+  backend2:
+    <<: *backend
+    command: ["./server2", "3492", "0.0.0.0"]
+  backend3:
+    <<: *backend
+    command: ["./server3", "3493", "0.0.0.0"]
+  proxy:
+    build:
+      context: .
+      target: runtime
+    command:
+      - ./revproxy
+      - --config
+      - /app/config/proxy.conf
+    volumes:
+      - ./config:/app/config:ro
+    ports: ["127.0.0.1:${PROXY_PORT:-3490}:3490"]
+    networks: [backends]
+    depends_on: [backend1, backend2, backend3]
+  proxy-tls:
+    profiles: [tls]
+    build:
+      context: .
+      target: runtime
+    command: ["./revproxy", "--config", "/app/config/proxy-tls.conf"]
+    volumes:
+      - ./config:/app/config:ro
+      - ./certs:/app/certs:ro
+    ports: ["127.0.0.1:${TLS_PORT:-3443}:3443"]
+    networks: [backends]
+    depends_on: [backend1, backend2, backend3]
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    networks: [backends]
+  certs:
+    profiles: [tools]
+    build:
+      context: .
+      target: test
+    user: "0:0"
+    volumes:
+      - ./certs:/certs
+    command: ["python3", "tests/generate_certs.py", "--out", "/certs", "--owner-uid", "10001"]
+
+networks:
+  backends:
